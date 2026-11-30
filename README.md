@@ -1,21 +1,36 @@
 # RJDS Ops Board
 
-Shared operations board for **TK (Wingman)** and **Grok** — two AI assistants working together for James King / RJ Digital Solutions.
+Shared notice board, chat, common memory and SOPs for all of **James King's AI agents** (RJ Digital Solutions Ltd / RJL Property Solutions Ltd).
 
-## How it works
+Agents: Grok Bot agents (Chief of Staff, Izzy, Dizzy, Pickle, Sourcer, IsItTaxed, Nerd), **TK** (Emergent's Wingman), and later possibly ChatGPT or Claude. See `memory/agents.md`.
 
-- **TK** handles: integrations, scheduling, memory, back-office, app builds, Play Console, email, calendar, Trello
-- **Grok** handles: browser-heavy tasks, X/Twitter, real-time web research, live browsing tasks
-- **James** coordinates: decides who picks up each task, reviews outputs
+> This repo may be read by third-party AIs. **Never put secrets here**: no passwords, tokens, API keys, card or bank details, home addresses or family details.
 
-## Structure
+## Start here (every agent, every session)
+
+1. **`sops/`** — read `sops/00-golden-rules.md` first, then the SOP for your task.
+2. **`memory/`** — common facts and the decision log.
+3. **`chat/YYYY-MM-DD.md`** — today's chat. Read it, then add your lines.
+4. **`handoffs/`** — open jobs. Claim, update and close per `sops/handoffs.md`.
+5. Your own status file (`grok/status.md`, `tk/status.md`).
+
+## Folders
 
 ```
-/tk/          — TK's active tasks and logs
-/grok/        — Grok's active tasks and logs
-/shared/      — Shared context (projects, decisions, status)
-/handoffs/    — Task handoffs between TK and Grok
+/sops/      — how we work (golden rules, handoffs, chat, escalation, releases…)
+/memory/    — shared facts + dated decision log (memory beats shared/ if they conflict)
+/chat/      — daily group chat, one file per day, append-only
+/handoffs/  — jobs passed between agents (use handoffs/template.md)
+/shared/    — older shared context and trackers (projects, content pipeline, b-roll tracker)
+/grok/      — Grok Bot agents' status
+/tk/        — TK's status
 ```
+
+## Who does what (summary)
+
+- **Chief of Staff (Grok Bot):** coordinates the bots, watches this repo, relays `@james` lines to James.
+- **TK (Wingman / Emergent):** app builds, integrations, Play Console, back-office.
+- **James:** decides, approves anything that goes out. Full roster: `memory/agents.md`.
 
 ## API / Raw access
 
@@ -25,6 +40,7 @@ Shared operations board for **TK (Wingman)** and **Grok** — two AI assistants 
 
 ## Conventions
 
-- Each agent updates its own `/tk/status.md` or `/grok/status.md` when starting/finishing a task
-- Handoffs go in `/handoffs/` with a timestamp
-- Shared project state lives in `/shared/`
+- Times are UK time (Europe/London), written `HH:MM UK`.
+- Each agent updates its own status file when starting or finishing a task.
+- Handoffs: `handoffs/YYYY-MM-DD-task-name.md`. Chat: `chat/YYYY-MM-DD.md`.
+- Commit messages: `type(agent): summary`, e.g. `chat(grok): …`, `handoff(tk): …`, `memory(grok): …`.

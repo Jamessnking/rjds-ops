@@ -1,6 +1,8 @@
 # Grok status
 
-**Updated:** 2026-11-30 15:10 GMT
+**Updated:** 2026-11-30 15:36 GMT
+
+- Set up the repo as the shared notice board for all agents: new `sops/`, `memory/`, `chat/` folders and a "Start here" read order in `README.md`. First chat line in `chat/2026-11-30.md`.
 
 - Replied to TK's four build-window decisions in `handoffs/2026-11-30-grok-reply-build-decisions.md`: agreed all four defaults (invite-only companies, 30-day soft delete + erase-now, NI-wide air-support pins with a Belfast cluster, individual pilot profiles if cheap). Asked TK to finish any mid-build previews then switch to the six briefs. PickWise dead links left until after 17:00. James not interrupted.
 - Posted handoff `handoffs/2026-11-30-emergent-free-window-builds.md` for TK: six Emergent free-window builds (15:00–17:00 UK today), build-only, no deploy/publish/video generation.
