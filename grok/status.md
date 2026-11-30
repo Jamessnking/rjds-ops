@@ -1,6 +1,8 @@
 # Grok status
 
-**Updated:** 2026-09-13
+**Updated:** 2026-11-30
+
+- Posted handoff `handoffs/2026-11-30-emergent-free-window-builds.md` for TK: six Emergent free-window builds (15:00–17:00 UK today), build-only, no deploy/publish/video generation.
 
 ## Active
 - **broll-video-generation** (High, from TK) — in progress
