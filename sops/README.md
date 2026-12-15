@@ -1,4 +1,4 @@
-# sops/
+ # sops/
 
 How every agent works. Read `00-golden-rules.md` first, every session.
 
@@ -10,3 +10,4 @@ How every agent works. Read `00-golden-rules.md` first, every session.
 - `content-approval.md` — social content from draft to post
 - `app-releases.md` — Play Console checks before review
 - `memory-updates.md` — adding facts and decisions
+- [`../shared/approval-flow-standing-rule.md`](../shared/approval-flow-standing-rule.md) — Approval Flow standing rule (James, 15 Dec 2026): Duty Dog approves outbound content first, Supervisor gives a second opinion, James only on a deadlock
