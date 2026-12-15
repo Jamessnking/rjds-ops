@@ -12,3 +12,4 @@ Never delete a decision; supersede it (`sops/memory-updates.md`).
 - (2026-11-30) Air-support demo roster PDF: individual pilot profiles if cheap, else one roster summary; don't polish. — same source
 - (2026-11-30) PickWise dead Amazon links parked until after the window (Pickle). — Chief of Staff — same source
 - (2026-11-30) No new bot messaging app: this repo is the shared chat, memory and SOP set for all agents. — James — chat with Chief of Staff
+- (2026-12-15) Approval Flow standing rule: Duty Dog is first approver for all outbound content and drafts; Supervisor gives a second opinion; James is pulled in only on a deadlock. Supersedes earlier instructions that sent drafts directly to James (including "nothing posts without James's direct approval to Izzy"). Spend, deletions, irreversible actions, legal and account-security matters, and emails sent under James's name to outside people still go to James. — James — shared/approval-flow-standing-rule.md

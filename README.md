@@ -30,7 +30,8 @@ Agents: Grok Bot agents (Chief of Staff, Izzy, Dizzy, Pickle, Sourcer, IsItTaxed
 
 - **Chief of Staff (Grok Bot):** coordinates the bots, watches this repo, relays `@james` lines to James.
 - **TK (Wingman / Emergent):** app builds, integrations, Play Console, back-office.
-- **James:** decides, approves anything that goes out. Full roster: `memory/agents.md`.
+- **James:** decides, approves anything that goes out except outbound content and drafts (see note). Full roster: `memory/agents.md`.
+  > **Superseded for outbound content and drafts on 15 Dec 2026 by the Approval Flow standing rule (shared/approval-flow-standing-rule.md):** Duty Dog approves first, Supervisor gives a second opinion, and James only sees deadlocks. Spend, deletions, irreversible actions, legal and account-security matters, and emails sent under James's name to outside people still go to James.
 
 ## API / Raw access
 
