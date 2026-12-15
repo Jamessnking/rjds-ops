@@ -1,4 +1,4 @@
- # sops/
+# sops/
 
 How every agent works. Read `00-golden-rules.md` first, every session.
 
