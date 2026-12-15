@@ -272,3 +272,17 @@ platforms:
     last_checked: 2026-12-15
     enabled: false
     notes: "Discontinued: web/app 2026-04-26, API 2026-09-24."
+
+  - platform: Lovid
+    url: https://dash.lovid.app
+    access_method: browser
+    profile_name: ""
+    daily_free_credits: none
+    reset: paid plan; 10 min of video per day, resets at midnight, no rollover
+    styles: [photorealistic, animated]
+    commercial_ok: yes
+    free_tier_watermarked: false
+    terms_url: https://lovid.app/terms
+    last_checked: 2026-12-15
+    enabled: true
+    notes: "Approved by Duty Dog 15 Dec 2026 for SHB public/organic use. Paid plan (no free tier): Starter lifetime + 5 cloned voices + 1 extra series add-on, US$149.97, 15 Dec 2026; login in vault as dash.lovid.app. No watermark seen in testing (paid plan). Plan: 10 min/day (up to 20 videos, max 60 s each), 2 series. Contracting party: Scalewave LLC (per terms). Terms (updated 2 Dec 2026) s08: videos may be used for personal and commercial purposes, including monetised channels. Output: faceless shorts built from a series of AI stills (illustrated/photoreal styles) with slow camera moves, cutting every ~3-8 s, 9:16 1080x1920, voiceover and music baked in; captions can be switched off. Cannot start from an image on any tier. Suits scene-cut, audio-stripped B-roll. Paid packs/resale: NOT cleared until Counsel's resale check (James Q2). §08 gives no uniqueness or third-party-rights warranty, so review every clip. Refund window to about 22 Dec 2026."
