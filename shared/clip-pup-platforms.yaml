@@ -1,5 +1,5 @@
 # Clip Pup platform config — STARTER
-# DRAFT – pending Duty Dog approval, 15 Dec 2026
+# DRAFT – revised after Duty Dog review, pending Duty Dog approval, 15 Dec 2026
 # Companion to shared/clip-pup-job-description.md
 #
 # Nothing here is hard-coded into Clip Pup. Edit this file when a platform changes
@@ -9,14 +9,19 @@
 # commercial_ok values:
 #   yes      free-tier terms allow commercial use AND free output is watermark-free
 #   no       free-tier terms forbid commercial use, or free output is watermarked
-#   unknown  not confirmed; treat as no for paid packs
+#   unknown  not confirmed; treat as no for paid packs and public posts
+#
+# free_tier_watermarked: true if free-tier output carries a watermark, false if not,
+#   unknown if not confirmed. Watermarked clips stay out of public posts and paid packs.
+# Public or brand posts, organic included, count as commercial use (SHB posts promote
+# a GBP 37 paid product). Free tiers that bar commercial use are internal or test only.
 # Even "yes" needs a resale check before raw clips go into a paid download pack.
 #
 # daily_free_credits: number, "monthly_login_claim", "one_time", "none", or "unknown".
 # access_method: browser | api | connector
 # enabled: false until Duty Dog approves Clip Pup and an existing account is confirmed.
 
-version: 1
+version: 2
 status: draft
 last_full_check: 2026-12-15
 recheck_interval: monthly
@@ -38,7 +43,7 @@ platforms:
     reset: monthly login claim, valid 31 days
     styles: [photorealistic, animated]
     commercial_ok: no
-    watermark_free_tier: yes
+    free_tier_watermarked: true
     terms_url: https://kling.ai/docs/user-policy
     last_checked: 2026-12-15
     enabled: false
@@ -52,7 +57,7 @@ platforms:
     reset: one-time welcome credits for new users
     styles: [photorealistic, animated]
     commercial_ok: no
-    watermark_free_tier: yes
+    free_tier_watermarked: true
     terms_url: https://hailuoai.video/doc/payment-policy.html
     last_checked: 2026-12-15
     enabled: false
@@ -66,7 +71,7 @@ platforms:
     reset: no monthly allowance on Free; credit packs purchasable (spend, needs James)
     styles: [photorealistic, animated]
     commercial_ok: no
-    watermark_free_tier: no
+    free_tier_watermarked: false
     terms_url: https://pika.art/faq
     last_checked: 2026-12-15
     enabled: false
@@ -80,7 +85,7 @@ platforms:
     reset: 125 credits one time, no reset
     styles: [photorealistic, animated]
     commercial_ok: no
-    watermark_free_tier: yes
+    free_tier_watermarked: true
     terms_url: https://help.runwayml.com/hc/en-us/articles/18927776141715-Usage-rights
     last_checked: 2026-12-15
     enabled: false
@@ -94,7 +99,7 @@ platforms:
     reset: unknown
     styles: [photorealistic, animated]
     commercial_ok: no
-    watermark_free_tier: yes
+    free_tier_watermarked: true
     terms_url: https://lumalabs.ai/learning-hub/licensing
     last_checked: 2026-12-15
     enabled: false
@@ -108,7 +113,7 @@ platforms:
     reset: daily login credits plus sign-up trial; amount not confirmed
     styles: [photorealistic, animated]
     commercial_ok: no
-    watermark_free_tier: yes
+    free_tier_watermarked: true
     terms_url: https://www.vidu.com/pricing
     last_checked: 2026-12-15
     enabled: false
@@ -122,7 +127,7 @@ platforms:
     reset: daily login credits after 00:00 UTC, expire same day
     styles: [photorealistic, animated]
     commercial_ok: no
-    watermark_free_tier: yes
+    free_tier_watermarked: true
     terms_url: https://pixverse.ai/en/terms-of-service
     last_checked: 2026-12-15
     enabled: false
@@ -136,7 +141,7 @@ platforms:
     reset: daily, 24h after first generation, no rollover; video may be blocked for non-subscribers about 14:00-17:00 UTC
     styles: [photorealistic, animated]
     commercial_ok: unknown
-    watermark_free_tier: unknown
+    free_tier_watermarked: unknown
     terms_url: https://support.google.com/flow/answer/16526234
     last_checked: 2026-12-15
     enabled: false
@@ -150,7 +155,7 @@ platforms:
     reset: unknown
     styles: [photorealistic, animated]
     commercial_ok: unknown
-    watermark_free_tier: unknown
+    free_tier_watermarked: unknown
     terms_url: https://www.facebook.com/legal/ai-terms/
     last_checked: 2026-12-15
     enabled: false
@@ -164,7 +169,7 @@ platforms:
     reset: n/a
     styles: [photorealistic, animated]
     commercial_ok: no
-    watermark_free_tier: yes
+    free_tier_watermarked: true
     terms_url: ""  # not checked
     last_checked: 2026-12-15
     enabled: false
@@ -178,7 +183,7 @@ platforms:
     reset: one-time new-user credits, amount not stated
     styles: [photorealistic, animated]
     commercial_ok: unknown
-    watermark_free_tier: yes
+    free_tier_watermarked: true
     terms_url: https://pollo.ai/terms-and-conditions
     last_checked: 2026-12-15
     enabled: false
@@ -192,7 +197,7 @@ platforms:
     reset: daily; US baseline, varies by region
     styles: [photorealistic, animated]
     commercial_ok: unknown
-    watermark_free_tier: yes
+    free_tier_watermarked: true
     terms_url: https://www.capcut.com/clause/dreamina-terms-of-service?lang=en
     last_checked: 2026-12-15
     enabled: false
@@ -206,7 +211,7 @@ platforms:
     reset: daily
     styles: [photorealistic, animated]
     commercial_ok: no
-    watermark_free_tier: yes
+    free_tier_watermarked: true
     terms_url: https://intercom.help/leonardo-ai/en/articles/8044018-commercial-use-and-ownership
     last_checked: 2026-12-15
     enabled: false
@@ -220,7 +225,7 @@ platforms:
     reset: no daily or monthly credits on Free
     styles: [photorealistic, animated]
     commercial_ok: no
-    watermark_free_tier: unknown
+    free_tier_watermarked: true
     terms_url: https://higgsfield.ai/creator-hub/help-center/account/who-owns-my-generations-and-can-i-use-them-commercially
     last_checked: 2026-12-15
     enabled: false
@@ -234,7 +239,7 @@ platforms:
     reset: daily check-in credits
     styles: [photorealistic, animated]
     commercial_ok: unknown
-    watermark_free_tier: yes
+    free_tier_watermarked: true
     terms_url: https://wan.video/policy/termsofService
     last_checked: 2026-12-15
     enabled: false
@@ -248,7 +253,7 @@ platforms:
     reset: n/a
     styles: []
     commercial_ok: no
-    watermark_free_tier: unknown
+    free_tier_watermarked: unknown
     terms_url: ""
     last_checked: 2026-12-15
     enabled: false
@@ -262,7 +267,7 @@ platforms:
     reset: n/a
     styles: []
     commercial_ok: no
-    watermark_free_tier: unknown
+    free_tier_watermarked: unknown
     terms_url: https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation
     last_checked: 2026-12-15
     enabled: false

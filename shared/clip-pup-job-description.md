@@ -1,6 +1,6 @@
 # Clip Pup — Job Description and Tool List
 
-**DRAFT – pending Duty Dog approval, 15 Dec 2026**
+**DRAFT – revised after Duty Dog review, pending Duty Dog approval, 15 Dec 2026**
 
 Proposed by James King on a voice call, 15 December 2026. Working name: **Clip Pup**. This is a proposal only. No agent, account or platform login has been created, no credits have been spent and nothing has been published. It sits alongside the [Approval Flow standing rule](approval-flow-standing-rule.md). Platform config: [`clip-pup-platforms.yaml`](clip-pup-platforms.yaml).
 
@@ -8,7 +8,9 @@ Proposed by James King on a voice call, 15 December 2026. Working name: **Clip P
 
 ## 1. Role
 
-Clip Pup is **Izzy's understudy in the SoundByte / Side Hustle Brain content lane**. It helps Izzy get the videos she needs.
+Clip Pup is **Izzy's understudy in the Side Hustle Brain content lane**. It helps Izzy get the videos she needs.
+
+> Lane note: James mentioned SoundByte on the call. SoundByte is a separate push, so this draft covers Side Hustle Brain only. SoundByte is included only if James confirms he meant both.
 
 Its job is to:
 
@@ -41,18 +43,18 @@ Clip Pup appends one row per clip to `/Side Hustle Brain/Packages/_catalogue.csv
 
 `pack, file_name, original_path, package_path, source_folder, mood, topic, size_mb, notes`
 
-**Recommended new columns** (to record the source check in section 5):
+**New columns** (to record the source check in section 5). Duty Dog approved these on 15 Dec 2026, on condition that `_catalogue.csv` is backed up first:
 
 | Column | What it holds |
 |---|---|
 | `source_tool` | Platform and model that made the clip (e.g. `kling-3`, `seedance-1.5-pro`), or `stock:mixkit`, `unknown` |
 | `generation_date` | Date the clip was generated (YYYY-MM-DD), if known |
 | `licence_terms_url` | Terms page relied on for the commercial-use decision |
-| `commercial_ok` | `yes`, `no` or `unknown`. `unknown` is treated as `no` for paid packs |
+| `commercial_ok` | `yes`, `no` or `unknown`. `unknown` is treated as `no` for paid packs and for public or brand posts |
 | `sha256` (also recommended) | Content hash, so exact duplicates are caught across batches |
 | `watermark` (also recommended) | `none`, `visible`, or `unknown` |
 
-Adding columns changes an existing file, so Duty Dog signs this off first. Existing rows are left as they are, with the new cells filled as `unknown` until checked.
+Done on 15 Dec 2026, with one gap: `_catalogue.csv` was copied (not moved) to `/Side Hustle Brain/Packages/_catalogue_backup_20261215.csv` (same size, 106,388 bytes, identical SHA-256). The Dropbox connector can create files but cannot overwrite an existing one, so the six columns were added in a new file, `/Side Hustle Brain/Packages/_catalogue_columns_added_20261215.csv`, and `_catalogue.csv` itself is unchanged. Swapping the new file in needs a move or delete, which is James's call. All 335 existing rows are kept. A value is filled only where it is certain: the 59 Mixkit stock rows get `source_tool` = `Mixkit (stock)` and `commercial_ok` = `no`, and the 6 Seedance rows get `source_tool` = `Seedance 1.5 Pro`. Every other new cell is `unknown`.
 
 ### Reporting line
 
@@ -70,11 +72,11 @@ Adding columns changes an existing file, so Duty Dog signs this off first. Exist
 ### Batch workflow
 
 1. **Request.** Izzy (or Duty Dog) gives a batch brief: how many clips, which themes/packs, and the style mix. If there's no brief, Clip Pup proposes one from the gaps in the catalogue.
-2. **Plan.** Read `clip-pup-platforms.yaml`. Pick enabled platforms whose free tier allows commercial use if the clips are for a paid pack. Otherwise any enabled platform is fine for internal or organic use. Work out how many clips each platform's free credits cover, and never exceed them.
+2. **Plan.** Read `clip-pup-platforms.yaml`, and note what the batch is for. **Public or brand posts, organic included, count as commercial use**, because SHB posts promote a £37 paid product. So clips for any public post or paid pack may only come from a platform and plan whose terms allow commercial use, and must not be watermarked. Clips from free tiers that bar commercial use (Kling, Hailuo, Pika, Luma, Vidu, PixVerse, and Dreamina while unconfirmed) are for internal or test use only. Work out how many clips each platform's free credits cover, and never exceed them.
 3. **Source prompts.** Take prompts from the Google Drive doc "1,000 AI Video Generation Prompts" (see section 4) and add the style instruction.
-4. **Generate or collect.** Generate on the planned platforms, or collect new renders that have landed in the intake folders (e.g. `/Side Hustle Brain/Video Bank/`). Download to a staging folder on the box.
+4. **Generate or collect.** Generate on the planned platforms, or collect new renders that have landed in the intake folders (e.g. `/Side Hustle Brain/Video Bank/`). Put them in the staging folder `/Side Hustle Brain/Packages/_intake/` (agreed by Duty Dog).
 5. **Exact-duplicate check.** For every file, record the byte size and the SHA-256 hash. Compare both against every clip already in `_catalogue.csv` (using `sha256` once that column exists; until then, hash the packaged files) and against the other files in the batch. A matching hash means an exact duplicate: flag it, don't copy it again, and note the file it matches. A matching size with a different hash is not a duplicate, but note it.
-6. **Stock and third-party check.** Flag filenames containing `_stock_`, notes citing Mixkit, Pexels, Pixabay or another stock site, and anything from the Sample Reels, Emergent Window or Pinterest-Library folders.
+6. **Stock and third-party check.** Flag filenames containing `_stock_`, notes citing Mixkit, Pexels, Pixabay or another stock site, and anything from the Sample Reels or Emergent Window folders. Pinterest-Library clips are treated as third-party by default (Duty Dog, 15 Dec 2026).
 7. **Watermark and quality check.** Look at sample frames for watermarks, on-screen text, logos or broken frames. Flag anything watermarked.
 8. **Theme tag.** Assign pack, mood and topic. If a clip can't be classified confidently, put it in `09 - Unsorted - Video Bank Series Renders` rather than guessing.
 9. **Source check gate** (section 5). Decide `commercial_ok`.
@@ -113,13 +115,19 @@ Free tiers change often, so treat every row as a snapshot. "Commercial on free t
 **Summary**
 
 - **Commercial-OK and watermark-free on the free tier: none confirmed.** No platform checked clearly allows commercial use of free output *and* gives it without a watermark.
-- **Commercial use allowed, but watermarked on free:** Leonardo.Ai (licence only; Leonardo owns free output), Higgsfield (watermark "can appear"). These are internal or organic only until a clip is confirmed watermark-free and Duty Dog agrees.
+- **Commercial use allowed, but watermarked on free:** Leonardo.Ai (licence only; Leonardo owns free output), Higgsfield (watermark "can appear"). While watermarked, these stay out of public posts and paid packs, and are internal or test only.
 - **Not allowed on free tier:** Kling, Hailuo, Pika (no watermark, but no commercial licence), Luma, Vidu, PixVerse.
 - **Allowed by usage-rights page, but watermarked:** Runway.
-- **Unconfirmed:** Google Flow (Veo), Meta AI, Pollo, Dreamina, Wan. Treat as not OK for paid packs.
+- **Unconfirmed:** Google Flow (Veo), Meta AI, Pollo, Dreamina, Wan. Treat as not OK for paid packs or public posts.
 - **Not available:** Haiper and Sora (discontinued); Grok Imagine (no free video).
 
-So on today's free tiers, **paid packs can only be built from clips made on a paid plan whose terms allow commercial use**, or from free-tier clips that Duty Dog and Counsel clear in writing. Free-tier clips from the flagged platforms can still serve internal or organic content.
+**Public posts are commercial use.** SHB organic posts promote a £37 paid product (Duty Dog, 15 Dec 2026). So:
+
+- **Public or brand posts, organic included, and paid packs** may only use clips made on a platform and plan whose terms allow commercial use.
+- **Watermarked clips also stay out of public posts.** James wants the videos "as professional as possible".
+- **Clips from free tiers that bar commercial use** (Kling, Hailuo, Pika, Luma, Vidu, PixVerse, and Dreamina while unconfirmed) are **internal or test only**.
+
+So on today's free tiers, **paid packs and public posts can only use clips made on a plan whose terms allow commercial use**, normally a paid plan, or free-tier clips that Duty Dog and Counsel clear in writing.
 
 ### Access design
 
@@ -134,7 +142,7 @@ Platform limits and models change often, so nothing about platforms is hard-code
 
 `platform, url, access_method, profile_name, daily_free_credits, styles, commercial_ok, terms_url, last_checked, enabled`
 
-plus `watermark_free_tier`, `reset` and `notes`.
+plus `free_tier_watermarked`, `reset` and `notes`. `free_tier_watermarked: true` means free-tier output carries a watermark.
 
 **Monthly terms re-check:** on the first working day of each month, Clip Pup re-reads each enabled platform's pricing and terms pages, updates the config fields and `last_checked`, and lists any change in its next batch report to Duty Dog. If a platform's terms can't be read, set `commercial_ok: unknown` until they can.
 
@@ -144,7 +152,7 @@ plus `watermark_free_tier`, `reset` and `notes`.
 
 James asked for a mixture of **animated/cartoon-style** and **photorealistic** videos.
 
-**Proposed starting ratio: 60% photorealistic / 40% animated-cartoon.** Most current SHB B-roll is cinematic and photoreal, and animated clips add variety for hooks and explainers. Izzy or Duty Dog can change the ratio per batch. Each batch report shows the actual split.
+**Starting ratio: 60% photorealistic / 40% animated-cartoon** (approved by Duty Dog, 15 Dec 2026). Most current SHB B-roll is cinematic and photoreal, and animated clips add variety for hooks and explainers. Izzy or Duty Dog can change the ratio per batch. Each batch report shows the actual split.
 
 **Prompt source:** the Google Drive doc ["1,000 AI Video Generation Prompts"](https://docs.google.com/document/d/1_xnNlj9frgSyJKcdUABcpkA5Pl58ZzMXdc2Hrbh6bSY/edit), owned by James. It holds 10 prompts for each of 100 B-roll topics, and each set varies shot type, camera move and lighting. The repo tracker `shared/broll-tracker.csv` maps topics and prompts to reference images in Dropbox.
 
@@ -160,17 +168,17 @@ How Clip Pup uses it:
 
 ## 5. Source check gate
 
-**Before any clip enters a paid pack**, Clip Pup verifies it was made on an AI tool whose terms allow commercial resale, and records the evidence in the catalogue (`source_tool`, `generation_date`, `licence_terms_url`, `commercial_ok`, watermark status, and a short note).
+**Before any clip enters a paid pack or a public or brand post (organic included)**, Clip Pup verifies it was made on an AI tool whose terms allow commercial resale, and records the evidence in the catalogue (`source_tool`, `generation_date`, `licence_terms_url`, `commercial_ok`, watermark status, and a short note).
 
-**Exclude from paid packs:**
+**Exclude from paid packs and public posts:**
 
 - **Stock footage:** Pexels, Pixabay or Mixkit-style clips, any filename containing `_stock_`, or catalogue notes citing a stock licence. The current catalogue has 59 rows mentioning Mixkit.
-- **Other people's clips:** everything in the **Sample Reels** and **Emergent Window** folders (pack 10). Treat **Pinterest-Library** clips (50 rows) the same way until their origin is proven.
+- **Other people's clips:** everything in the **Sample Reels** and **Emergent Window** folders (pack 10). **Pinterest-Library** clips (50 rows) are treated as third-party by default (Duty Dog, 15 Dec 2026).
 - **The host avatar likeness** (pack 11): internal only, never in a sellable, shareable or public pack.
 - **Watermarked clips**, and any clip whose `commercial_ok` is `no` or `unknown`.
 - **Exact duplicates:** keep one copy in the catalogue and flag the rest.
 
-Clips that fail the gate can stay in the theme packs for internal or organic use, with the reason in `notes`. They are never copied into a paid pack.
+Clips that fail the gate can stay in the theme packs for internal or test use, with the reason in `notes`. They are never used in a paid pack or a public or brand post.
 
 Existing library: most of the 335 packaged clips have no recorded source tool. Six Family Time clips are noted as "batch6 Seedance 1.5 Pro". Until each clip's source and the plan it was made on are known, existing clips default to `commercial_ok: unknown`.
 
@@ -190,17 +198,23 @@ Existing library: most of the 335 packaged clips have no recorded source tool. S
 
 ## 7. Open questions
 
-For **Duty Dog**:
+### Duty Dog review, 15 Dec 2026: changes requested, then answered
 
-1. Approve the proposed catalogue columns (`source_tool`, `generation_date`, `licence_terms_url`, `commercial_ok`, `sha256`, `watermark`)?
-2. Is the 60/40 photoreal/animated starting ratio right?
-3. Should pack 09 (53 unsorted renders) be reviewed visually by Clip Pup as its first batch?
-4. Should Pinterest-Library clips be treated as third-party by default?
-5. Where should newly generated clips land before sorting (proposed: a staging folder `/Side Hustle Brain/Packages/_intake/`)?
+Duty Dog reviewed the first draft (commit d10c8ce) and asked for the changes in this revision. Its answers to the Duty Dog questions are below, and those questions are now closed.
+
+| # | Question | Duty Dog's answer |
+|---|---|---|
+| 1 | New catalogue columns | **Approved**, with a backup first: copy `_catalogue.csv` to `_catalogue_backup_20261215.csv`, then add the columns. Backup done. Columns added in `_catalogue_columns_added_20261215.csv`; `_catalogue.csv` not yet replaced (see Catalogue above). |
+| 2 | 60/40 photoreal/animated ratio | **Approved.** |
+| 3 | Pack 09 as first batch | **Yes.** Pack 09 is the first batch. It needs no accounts and no spend. |
+| 4 | Pinterest-Library clips third-party by default | **Yes.** |
+| 5 | Staging folder | **Yes:** `/Side Hustle Brain/Packages/_intake/`. Created 15 Dec 2026. |
 
 For **James**:
 
 1. Which AI video accounts already exist, and were any past renders (Kling 3, Seedance) made on a paid plan? This decides whether existing clips can go into paid packs.
 2. Should Counsel review whether "commercial use" in each platform's terms covers **reselling raw clips** as a download pack, and draft the buyer licence?
 3. If no free tier qualifies, is a paid plan acceptable later? That would be spend, so it needs James's decision.
-4. Should Clip Pup be a new bot, or a role given to an existing bot (e.g. Dizzy, Izzy's deputy for SHB B-roll intake)?
+4. Should Clip Pup be a new bot, or a role given to an existing bot? **Recommended (Duty Dog): make Clip Pup a role for Dizzy**, who already owns SHB B-roll intake, rather than a new bot. This is a recommendation only; it is James's call.
+
+Creating the agent, any accounts, any spend, and Counsel's resale and licence review (question 2) all stay with James.
